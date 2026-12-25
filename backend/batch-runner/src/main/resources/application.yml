@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: territory-batch-runner
+  main:
+    web-application-type: none
+    banner-mode: "off"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:territory}
+    username: ${DB_USER:territory}
+    password: ${DB_PASSWORD:territory}
+    hikari:
+      maximum-pool-size: 4
+  batch:
+    job:
+      # The custom BatchJobCommandRunner launches the job named by --spring.batch.job.name.
+      enabled: false
+    jdbc:
+      initialize-schema: never
+      # Matches the BOOT3_BATCH_* tables created by SCDF 2.11.5 for --bootVersion 3 task apps.
+      table-prefix: BOOT3_BATCH_
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Allows the task app to start against a shared SCDF database (non-empty public schema).
+    baseline-on-migrate: true
+    baseline-version: 0
+  cloud:
+    task:
+      # BOOT3_TASK_* tables are owned by Flyway (V3__spring_cloud_task_schema.sql).
+      initialize-enabled: false
+      table-prefix: BOOT3_TASK_
+
+pipeline:
+  trigger: MANUAL
+  sources:
+    mode: ${PIPELINE_SOURCES_MODE:snapshot}
+    snapshot-dir: ${PIPELINE_SNAPSHOT_DIR:classpath:samples}
+    population-url: ${PIPELINE_POPULATION_URL:https://www.ine.es/jaxiT3/files/t/csv_bdsc/29005.csv}
+    companies-url: ${PIPELINE_COMPANIES_URL:https://www.ine.es/jaxiT3/files/t/csv_bdsc/4721.csv}
+    fuel-url: ${PIPELINE_FUEL_URL:https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.batch: INFO
+    com.lucasarvelo.territory: INFO

@@ -1,0 +1,16 @@
+# Build output
+**/target/
+frontend/dist/
+frontend/node_modules/
+backend/platform-api/src/main/resources/static/
+
+# Local environment & logs
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Test / tooling caches
+**/.vitest/
+**/coverage/

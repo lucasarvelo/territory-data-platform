@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-territory}
+      POSTGRES_USER: ${DB_USER:-territory}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-territory}
+    ports:
+      - "5432:5432"
+    volumes:
+      - territory_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-territory} -d ${DB_NAME:-territory}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-territory}
+      DB_USER: ${DB_USER:-territory}
+      DB_PASSWORD: ${DB_PASSWORD:-territory}
+      PORT: 8080
+      PIPELINE_SOURCES_MODE: ${PIPELINE_SOURCES_MODE:-snapshot}
+      PIPELINE_AUTORUN_ON_STARTUP: ${PIPELINE_AUTORUN_ON_STARTUP:-true}
+      PIPELINE_ALLOW_MANUAL_REFRESH: ${PIPELINE_ALLOW_MANUAL_REFRESH:-true}
+    ports:
+      # Host port is overridable for environments where 8080 is already taken (default 8080).
+      - "${APP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 25s
+      retries: 8
+
+volumes:
+  territory_pgdata:

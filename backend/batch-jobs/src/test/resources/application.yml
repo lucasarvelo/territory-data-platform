@@ -1,0 +1,29 @@
+spring:
+  main:
+    web-application-type: none
+    banner-mode: "off"
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
+      table-prefix: BOOT3_BATCH_
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+  cloud:
+    task:
+      initialize-enabled: false
+
+pipeline:
+  trigger: MANUAL
+  sources:
+    mode: snapshot
+    snapshot-dir: classpath:fixtures
+
+logging:
+  level:
+    root: WARN
+    com.lucasarvelo.territory: INFO
+    org.springframework.batch: WARN

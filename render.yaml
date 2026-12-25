@@ -1,0 +1,44 @@
+# Render blueprint — single Docker web service + managed PostgreSQL.
+# Deploy from the Render dashboard: New + > Blueprint, point to this repository.
+services:
+  - type: web
+    name: territory-data-platform
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: territory-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: territory-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: territory-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: territory-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: territory-postgres
+          property: password
+      - key: PIPELINE_SOURCES_MODE
+        value: snapshot
+      - key: PIPELINE_AUTORUN_ON_STARTUP
+        value: "true"
+      - key: PIPELINE_ALLOW_MANUAL_REFRESH
+        value: "true"
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=70
+
+databases:
+  - name: territory-postgres
+    databaseName: territory
+    user: territory
+    plan: free

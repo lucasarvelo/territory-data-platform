@@ -1,0 +1,52 @@
+:root {
+  /* Shared Solution Demos design tokens */
+  --obsidian: #1b0b38;
+  --obsidian-soft: #28124f;
+  --obsidian-elevated: #32175f;
+  --mineral: #6a1b9a;
+  --mineral-bright: #8429d1;
+  --yellow: #f5c400;
+  --yellow-hover: #ffd633;
+  --stone: #faf9f5;
+  --surface: #ffffff;
+  --surface-warm: #f4f1e9;
+  --text-secondary: #4b3668;
+  --text-muted: #62527d;
+  --border: #e4dfd4;
+  --border-strong: #cfc7bc;
+  --success: #1c7c54;
+  --error: #b42318;
+  --warning: #8a5a00;
+
+  /* Tints & semantic surfaces */
+  --tint-success: #eaf6f0;
+  --tint-error: #fdecea;
+  --tint-warning: #fdf3dc;
+  --tint-info: #f3e8fc;
+  --tint-success-border: #bfe3d0;
+  --tint-error-border: #f3c3be;
+  --tint-warning-border: #ecd28f;
+  --tint-info-border: #d8bcee;
+
+  /* Sidebar-specific text */
+  --nav-text: #d8ceeb;
+  --nav-muted: #c4b4dc;
+  --nav-divider: #3e236b;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Shape & depth */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 999px;
+  --shadow-overlay: 0 8px 24px rgba(27, 11, 56, 0.12);
+
+  --sidebar-width: 248px;
+  --sidebar-rail: 72px;
+  --topbar-height: 64px;
+  --transition-fast: 160ms ease-out;
+  --transition-medium: 220ms ease-out;
+}

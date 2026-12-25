@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-25T12:59:03Z",
+  "mode": "curated-snapshot",
+  "note": "Curated sample snapshots generated from live public sources; counts reflect the source on the fetch date.",
+  "sources": [
+    {
+      "key": "population",
+      "name": "Population by municipality",
+      "dataset": "INE table 29005 (Municipios;Sexo;Periodo;Total)",
+      "sourceUrl": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/29005.csv",
+      "license": "INE, CC BY 4.0",
+      "attribution": "Instituto Nacional de Estadística (INE), table 29005, CC BY 4.0",
+      "file": "population.csv.gz",
+      "fetchedAt": "2026-12-25T12:58:59Z",
+      "year": 2026,
+      "rawRowCount": 756834,
+      "candidateRowCount": 8138,
+      "rowCount": 8132,
+      "skippedRowCount": 6,
+      "filter": "Sexo=Total; latest Periodo; blank/non-numeric Total rows skipped"
+    },
+    {
+      "key": "companies",
+      "name": "Companies by municipality and CNAE group",
+      "dataset": "INE table 4721 (Totales Territoriales;Provincias;Municipios;Grupos CNAE;Periodo;Total)",
+      "sourceUrl": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/4721.csv",
+      "license": "INE, CC BY 4.0",
+      "attribution": "Instituto Nacional de Estadística (INE), table 4721, CC BY 4.0",
+      "file": "companies.csv.gz",
+      "fetchedAt": "2026-12-25T12:58:59Z",
+      "year": 2025,
+      "rawRowCount": 1261106,
+      "candidateRowCount": 8136,
+      "rowCount": 6925,
+      "skippedRowCount": 1211,
+      "filter": "Municipios non-empty; Grupos CNAE=Total; latest Periodo; rows published as '.'/blank skipped"
+    },
+    {
+      "key": "fuel",
+      "name": "Fuel station prices",
+      "dataset": "MITECO Precios Carburantes - Estaciones Terrestres",
+      "sourceUrl": "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+      "license": "Spanish public-sector information reuse (MITECO)",
+      "attribution": "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Precios de Carburantes",
+      "file": "fuel-stations.json.gz",
+      "fetchedAt": "2026-12-25T12:58:59Z",
+      "sourceFecha": "25/12/2026 13:53:46",
+      "rowCount": 11553,
+      "matchedMunicipalityCount": 11489,
+      "skippedRowCount": 0,
+      "filter": "All stations kept even with blank prices; municipality resolved to INE code by province + normalized name"
+    }
+  ]
+}

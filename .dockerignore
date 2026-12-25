@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+*.log
+**/node_modules
+**/dist
+**/target
+frontend/dist
+backend/platform-api/src/main/resources/static
+scdf
+README.md

@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-25T10:00:00Z",
+  "mode": "curated-snapshot",
+  "note": "Tiny test fixture snapshots (synthetic values shaped like the live sources).",
+  "sources": [
+    {
+      "key": "population",
+      "name": "INE population by municipality",
+      "dataset": "INE table 29005",
+      "sourceUrl": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/29005.csv",
+      "license": "INE, CC BY 4.0",
+      "attribution": "Instituto Nacional de Estadística (INE), table 29005, CC BY 4.0",
+      "file": "population.csv.gz",
+      "fetchedAt": "2026-12-25T10:00:00Z",
+      "year": 2026,
+      "rawRowCount": 900,
+      "candidateRowCount": 8,
+      "rowCount": 7,
+      "skippedRowCount": 1,
+      "filter": "fixture"
+    },
+    {
+      "key": "companies",
+      "name": "INE companies by municipality",
+      "dataset": "INE table 4721",
+      "sourceUrl": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/4721.csv",
+      "license": "INE, CC BY 4.0",
+      "attribution": "Instituto Nacional de Estadística (INE), table 4721, CC BY 4.0",
+      "file": "companies.csv.gz",
+      "fetchedAt": "2026-12-25T10:00:00Z",
+      "year": 2025,
+      "rawRowCount": 4000,
+      "candidateRowCount": 8,
+      "rowCount": 7,
+      "skippedRowCount": 1,
+      "filter": "fixture"
+    },
+    {
+      "key": "fuel",
+      "name": "MITECO fuel station prices",
+      "dataset": "MITECO Precios Carburantes",
+      "sourceUrl": "https://example.test/fuel",
+      "license": "Spanish public-sector information reuse (MITECO)",
+      "attribution": "Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO), Precios de Carburantes",
+      "file": "fuel-stations.json.gz",
+      "fetchedAt": "2026-12-25T10:00:00Z",
+      "sourceFecha": "25/12/2026 10:00:00",
+      "rowCount": 11,
+      "matchedMunicipalityCount": 10,
+      "skippedRowCount": 0,
+      "filter": "fixture"
+    }
+  ]
+}

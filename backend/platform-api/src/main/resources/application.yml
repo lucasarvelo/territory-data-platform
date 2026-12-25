@@ -1,0 +1,69 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+spring:
+  application:
+    name: territory-data-platform
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:territory}
+    username: ${DB_USER:territory}
+    password: ${DB_PASSWORD:territory}
+    hikari:
+      maximum-pool-size: 8
+      connection-timeout: 30000
+  batch:
+    job:
+      # The API runs jobs explicitly through RefreshService; Boot's auto-runner must stay off.
+      enabled: false
+    jdbc:
+      initialize-schema: never
+      # Boot 3 / Batch 5 metadata tables, matching SCDF 2.11.5 --bootVersion 3 task schemas.
+      table-prefix: BOOT3_BATCH_
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Allows the app to start against a shared SCDF database (non-empty public schema).
+    baseline-on-migrate: true
+    baseline-version: 0
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Territory Data Platform
+    description: Spanish open-data batch pipeline and operations console
+    builtBy: Lucas Arvelo · Solution Architect
+
+pipeline:
+  trigger: MANUAL
+  autorun-on-startup: ${PIPELINE_AUTORUN_ON_STARTUP:false}
+  allow-manual-refresh: ${PIPELINE_ALLOW_MANUAL_REFRESH:true}
+  sources:
+    mode: ${PIPELINE_SOURCES_MODE:snapshot}
+    snapshot-dir: ${PIPELINE_SNAPSHOT_DIR:classpath:samples}
+    population-url: ${PIPELINE_POPULATION_URL:https://www.ine.es/jaxiT3/files/t/csv_bdsc/29005.csv}
+    companies-url: ${PIPELINE_COMPANIES_URL:https://www.ine.es/jaxiT3/files/t/csv_bdsc/4721.csv}
+    fuel-url: ${PIPELINE_FUEL_URL:https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/}
+
+logging:
+  level:
+    root: INFO
+    org.springframework.batch: INFO
+    com.lucasarvelo.territory: INFO
