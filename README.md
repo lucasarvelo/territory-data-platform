@@ -533,7 +533,6 @@ uses the same jobs).
   Carburantes — Estaciones Terrestres*,
   <https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/>,
   reused under Spanish public-sector information reuse policy.
-- Code in this repository is provided under the **MIT License** (see `LICENSE`). The data
-  itself remains subject to the attribution/licence terms above.
+- Code in this repository is source-available under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE` and `COMMERCIAL.md`). Commercial use requires a separate written license. The data itself remains subject to the attribution/licence terms above.
 
 Built by **Lucas Arvelo · Solution Architect** — <https://lucasarvelo.com>
