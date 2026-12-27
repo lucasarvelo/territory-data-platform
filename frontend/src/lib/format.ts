@@ -1,7 +1,7 @@
 const integerFormatter = new Intl.NumberFormat('en-GB');
 const oneDecimal = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const twoDecimal = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const priceFormatter = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const priceFormatter = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const dateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
   day: '2-digit',
   month: 'short',
@@ -47,7 +47,7 @@ export function formatDecimal(value: number | null | undefined, digits: 1 | 2 = 
   return (digits === 2 ? twoDecimal : oneDecimal).format(value);
 }
 
-/** EUR per litre with 3 decimals and Spanish decimal separator, e.g. "1,598 €/L". */
+/** EUR per litre with 3 decimals and English decimal separator, e.g. "1.598 €/L". */
 export function formatPrice(value: number | null | undefined): string {
   if (value == null || Number.isNaN(value)) {
     return EMPTY_VALUE;

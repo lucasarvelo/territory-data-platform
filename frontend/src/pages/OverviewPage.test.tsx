@@ -42,8 +42,8 @@ describe('OverviewPage', () => {
     expect(screen.getByText('49.6M')).toBeInTheDocument();
     expect(screen.getByText('3.3M')).toBeInTheDocument();
     expect(screen.getByText('11,553', { selector: '.kpi-value' })).toBeInTheDocument();
-    expect(screen.getByText('1,603 €/L')).toBeInTheDocument();
-    expect(screen.getByText('Avg petrol 95: 1,436 €/L')).toBeInTheDocument();
+    expect(screen.getByText('1.603 €/L')).toBeInTheDocument();
+    expect(screen.getByText('Avg petrol 95: 1.436 €/L')).toBeInTheDocument();
     expect(screen.getByText('1,221')).toBeInTheDocument();
 
     // source status strip

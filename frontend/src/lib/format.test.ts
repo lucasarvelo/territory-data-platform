@@ -33,9 +33,9 @@ describe('formatters', () => {
   });
 
   it('formats EUR per litre with 3 Spanish decimals and thousands separators', () => {
-    expect(formatPrice(1.603)).toBe('1,603 €/L');
-    expect(formatPrice(1.5)).toBe('1,500 €/L');
-    expect(formatPrice(1.2345)).toBe('1,235 €/L');
+    expect(formatPrice(1.603)).toBe('1.603 €/L');
+    expect(formatPrice(1.5)).toBe('1.500 €/L');
+    expect(formatPrice(1.2345)).toBe('1.235 €/L');
     expect(formatPrice(null)).toBe('—');
   });
 

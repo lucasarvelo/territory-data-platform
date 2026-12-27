@@ -38,7 +38,7 @@ describe('ProvincesPage', () => {
 
     const table = await screen.findByRole('table');
     expect((await within(table).findAllByText('Albacete')).length).toBeGreaterThan(0);
-    expect(within(table).getByText('1,540 €/L')).toBeInTheDocument();
+    expect(within(table).getByText('1.540 €/L')).toBeInTheDocument();
     expect(within(table).getByText('33.3')).toBeInTheDocument();
     expect(within(table).getAllByRole('row')).toHaveLength(4);
 

@@ -208,7 +208,7 @@ describe('TerritoriesPage', () => {
     expect(within(dialog).getByText(/Coverage gap/)).toBeInTheDocument();
     expect(within(dialog).getByText('30%')).toBeInTheDocument();
     expect(within(dialog).getByText('35%')).toBeInTheDocument();
-    expect(within(dialog).getAllByText('1,690 €/L').length).toBeGreaterThan(0);
+    expect(within(dialog).getAllByText('1.690 €/L').length).toBeGreaterThan(0);
     expect(within(dialog).getByText('3,400,000')).toBeInTheDocument();
     expect(within(dialog).getByText('No data-quality warnings for this municipality.')).toBeInTheDocument();
 
