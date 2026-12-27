@@ -9,6 +9,6 @@ This repository is source-available under the **PolyForm Noncommercial License 1
 - **Evaluation for hiring or potential engagement:** prospective employers and clients may clone, run, and review this demo locally to assess Lucas Arvelo's work. Any other use requires permission.
 - **Attribution:** copies and derivative works must keep the copyright and license notices. Visible credit in a product UI is not granted by the license; a separate attribution arrangement can be discussed.
 
-Commercial licensing and permissions: **Lucas Arvelo** — <lucasarvelo@gmail.com> · <https://lucasarvelo.com>
+Commercial licensing and permissions: **Lucas Arvelo** — <contact@lucasarvelo.com> · <https://lucasarvelo.com>
 
 This notice is a plain-language summary; the PolyForm Noncommercial License controls.
